@@ -20,7 +20,6 @@
         headerName: document.getElementById('header-name'),
         headerScore: document.getElementById('header-score'),
         themeToggleBtn: document.getElementById('theme-toggle-btn'),
-        themeIcon: document.getElementById('theme-icon'),
         exitMenuBtn: document.getElementById('exit-menu-btn'),
         modalExitConfirm: document.getElementById('modal-exit-confirm'),
         btnCancelExit: document.getElementById('btn-cancel-exit'),
@@ -289,20 +288,10 @@
     // Theme Management
     // =========================================================================
     function initTheme() {
-        const savedTheme = QuizStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
-        if (savedTheme === 'light') {
-            document.body.classList.add('light-theme');
-            elements.themeIcon.textContent = '🌙';
-        } else {
-            document.body.classList.remove('light-theme');
-            elements.themeIcon.textContent = '☀️';
-        }
-
-        elements.themeToggleBtn.addEventListener('click', () => {
-            document.body.classList.toggle('light-theme');
-            const isLight = document.body.classList.contains('light-theme');
-            QuizStorage.setItem(STORAGE_KEYS.THEME, isLight ? 'light' : 'dark');
-            elements.themeIcon.textContent = isLight ? '🌙' : '☀️';
+        const button = elements.themeToggleBtn;
+        QuizTheme.update(STORAGE_KEYS.THEME, button);
+        button?.addEventListener('click', () => {
+            QuizTheme.update(STORAGE_KEYS.THEME, button, true);
         });
     }
 

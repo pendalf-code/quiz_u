@@ -191,6 +191,9 @@ img:not([src]), img[src=""], img.img-error {
 }
 
 .city-bg {
+    --city-moon-top: 8%;
+    --city-moon-right: 15%;
+    --city-moon-size: 120px;
     position: fixed;
     top: 0;
     left: 0;
@@ -205,10 +208,10 @@ img:not([src]), img[src=""], img.img-error {
 
 .moon-container {
     position: absolute;
-    top: 8%;
-    right: 15%;
-    width: 120px;
-    height: 120px;
+    top: var(--city-moon-top);
+    right: var(--city-moon-right);
+    width: var(--city-moon-size);
+    height: var(--city-moon-size);
     border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 35%, #cbd5e1 70%, #94a3b8 100%);
     box-shadow: 0 0 50px rgba(226, 232, 240, 0.75), 0 0 100px rgba(165, 180, 252, 0.45), 0 0 150px rgba(129, 140, 248, 0.25);

@@ -28,7 +28,13 @@ function browser(mode, initial = {}) {
             addEventListener(name, fn) { this.listeners.set(name, fn); },
             removeEventListener() {}, setAttribute() {}, removeAttribute() {},
             appendChild(child) { this.children.push(child); return child; },
-            querySelectorAll() { return []; }, querySelector() { return null; },
+            querySelectorAll() { return []; },
+            querySelector(selector) {
+                if ((id === 'theme-toggle' || id === 'theme-toggle-btn') && selector === '.theme-icon') {
+                    return element(`${id}-icon`);
+                }
+                return null;
+            },
             getBoundingClientRect() { return { width: 390, height: 844, top: 0, bottom: 844 }; },
             focus() {}, remove() {}
         };
@@ -74,6 +80,7 @@ function browser(mode, initial = {}) {
 
 function loadStorage(context) {
     if (fs.existsSync(path.join(root, 'js/storage.js'))) context.run('js/storage.js');
+    context.run('js/theme.js');
 }
 
 for (const mode of ['getter', 'missing', 'methods', 'quota', 'normal']) {
@@ -85,6 +92,9 @@ for (const mode of ['getter', 'missing', 'methods', 'quota', 'normal']) {
         vm.runInContext('toggleTheme(); saveGameState(); saveTurnOrderSetting("winner");', context.sandbox);
         assert.equal(context.element('body').classList.contains('light-theme'), true);
         const storage = context.sandbox.QuizStorage || context.sandbox.localStorage;
+        vm.runInContext('toggleTheme()', context.sandbox);
+        assert.equal(context.element('body').classList.contains('new-year-theme'), true);
+        assert.equal(storage.getItem('quiz_theme'), 'new-year');
         assert.equal(JSON.parse(storage.getItem('quiz_save_state')).teams.length, 2);
         assert.equal(vm.runInContext('readTurnOrderSetting()', context.sandbox), 'winner');
         vm.runInContext('clearGameState()', context.sandbox);
@@ -98,6 +108,9 @@ for (const mode of ['getter', 'missing', 'methods', 'quota', 'normal']) {
         context.run('mobile/mobile.js');
         context.element('theme-toggle-btn').listeners.get('click')();
         assert.equal(context.element('body').classList.contains('light-theme'), true);
+        context.element('theme-toggle-btn').listeners.get('click')();
+        assert.equal(context.element('body').classList.contains('new-year-theme'), true);
+        assert.equal(context.sandbox.QuizStorage.getItem('quiz_u_theme'), 'new-year');
         context.element('room-code-input').value = 'ABCDE';
         context.element('player-name-input').value = 'Игрок';
         context.element('join-form').listeners.get('submit')({ preventDefault() {} });
@@ -107,6 +120,36 @@ for (const mode of ['getter', 'missing', 'methods', 'quota', 'normal']) {
         const storage = context.sandbox.QuizStorage || context.sandbox.localStorage;
         assert.equal(storage.getItem('quiz_u_player_name'), 'Игрок');
         if (mode === 'normal') assert.equal(context.nativeValues.get('quiz_u_room_code'), 'ABCDE');
+    });
+}
+
+for (const [file, key, buttonId] of [
+    ['js/game.js', 'quiz_theme', 'theme-toggle'],
+    ['mobile/mobile.js', 'quiz_u_theme', 'theme-toggle-btn']
+]) {
+    test(`TASK-90: ${file} восстанавливает новогоднюю тему и переключается по кругу`, () => {
+        const context = browser('normal', { [key]: 'new-year' });
+        loadStorage(context);
+        context.run(file);
+
+        const button = context.element(buttonId);
+        const classes = context.element('body').classList;
+        const click = key === 'quiz_theme'
+            ? () => vm.runInContext('toggleTheme()', context.sandbox)
+            : button.listeners.get('click');
+
+        for (const [saved, light, winter, icon] of [
+            ['new-year', false, true, '❄️'],
+            ['dark', false, false, '🌙'],
+            ['light', true, false, '☀️']
+        ]) {
+            assert.equal(context.nativeValues.get(key), saved);
+            assert.equal(classes.contains('light-theme'), light);
+            assert.equal(classes.contains('new-year-theme'), winter);
+            assert.equal(button.querySelector('.theme-icon').textContent, icon);
+            click();
+        }
+        assert.equal(context.nativeValues.get(key), 'new-year');
     });
 }
 
@@ -145,7 +188,10 @@ test('BUG-68: адаптер загружается до потребителе�
     ]) {
         const scripts = [...read(file).matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/g)].map(match => match[1]);
         const adapter = scripts.findIndex(src => /(?:^|\/)js\/storage\.js$/.test(src));
+        const theme = scripts.findIndex(src => /(?:^|\/)js\/theme\.js$/.test(src));
         assert.ok(adapter >= 0, file);
+        assert.ok(theme > adapter, file);
         for (const consumer of consumers) assert.ok(scripts.indexOf(consumer) > adapter, consumer);
+        assert.ok(scripts.indexOf(consumers.at(-1)) > theme, file);
     }
 });

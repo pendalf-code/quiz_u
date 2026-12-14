@@ -75,32 +75,12 @@ const coreGameStateMachine = (typeof GameStateMachine !== 'undefined') ? new Gam
 window.coreScoreManager = coreScoreManager;
 window.coreGameStateMachine = coreGameStateMachine;
 
-function initTheme() {
-    const saved = QuizStorage.getItem('quiz_theme') || 'dark';
-    const toggleBtn = document.getElementById('theme-toggle');
-    if (saved === 'light') {
-        document.body.classList.add('light-theme');
-        if (toggleBtn) toggleBtn.textContent = '🌙';
-    } else {
-        document.body.classList.remove('light-theme');
-        if (toggleBtn) toggleBtn.textContent = '☀️';
-    }
-}
-
 function toggleTheme() {
-    const isLight = document.body.classList.toggle('light-theme');
-    const toggleBtn = document.getElementById('theme-toggle');
-    if (toggleBtn) toggleBtn.textContent = isLight ? '🌙' : '☀️';
-    QuizStorage.setItem('quiz_theme', isLight ? 'light' : 'dark');
-    if (!isLight) {
-        generateStarrySky();
-    } else {
-        const container = document.getElementById('stars-container');
-        if (container) container.innerHTML = '';
-    }
+    QuizTheme.update('quiz_theme', document.getElementById('theme-toggle'), true);
+    generateStarrySky();
 }
 
-initTheme();
+QuizTheme.update('quiz_theme', document.getElementById('theme-toggle'));
 
 function getAudioContext() {
     if (!audioCtx) {
@@ -1490,6 +1470,7 @@ function showSubScreen(screenId) {
 
     const mainBox = document.getElementById('main-app-box');
     if (mainBox) {
+        mainBox.dataset.screen = screenId;
         mainBox.style.display = 'flex';
         mainBox.style.maxWidth = (screenId === 'sub-menu-editor' || screenId === 'sub-menu-packs-catalog' || screenId === 'sub-menu-prepare-choice' || screenId === 'sub-menu-online-lobby') ? '1520px' : '1050px';
     }
@@ -4017,10 +3998,10 @@ function clearTeamInputs() {
 }
 
 function generateStarrySky() {
-    if (document.body.classList.contains('light-theme')) return;
     const container = document.getElementById('stars-container');
     if (!container) return;
     container.innerHTML = '';
+    if (document.body.classList.contains('light-theme')) return;
 
     const starCount = Math.floor((window.innerWidth * window.innerHeight) / 14000);
     const colors = ['#ffffff', '#ffffff', '#fdd835', '#fd79a8', '#81ecec'];
@@ -5608,7 +5589,6 @@ if (typeof window !== 'undefined') {
 }
 
 function onAppReady() {
-    initTheme();
     showSubScreen('sub-menu-main');
     generateStarrySky();
 

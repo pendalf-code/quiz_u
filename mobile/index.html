@@ -12,9 +12,11 @@
     <link rel="icon" type="image/svg+xml" href="icon-192.svg">
     <link rel="apple-touch-icon" href="icon-192.svg">
     <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="../css/new-year.css">
 </head>
 <body>
     <div class="mobile-app">
+        <div class="winter-snow" aria-hidden="true"></div>
         <!-- Верхняя панель (Хедер) -->
         <header class="mobile-header" id="mobile-header">
             <div class="header-left">
@@ -40,8 +42,8 @@
 
             <div class="header-right">
                 <button class="icon-btn exit-menu-btn hidden" id="exit-menu-btn" aria-label="Выйти в меню" title="Выйти в меню"><span class="exit-icon">🚪</span></button>
-                <button class="icon-btn theme-btn" id="theme-toggle-btn" aria-label="Сменить тему" title="Сменить тему">
-                    <span class="theme-icon" id="theme-icon">☀️</span>
+                <button type="button" class="icon-btn theme-btn" id="theme-toggle-btn" aria-label="Сменить тему" title="Сменить тему">
+                    <span class="theme-icon" id="theme-icon" aria-hidden="true">🌙</span>
                 </button>
             </div>
         </header>
@@ -566,6 +568,7 @@
     </div>
 
     <script src="../js/storage.js"></script>
+    <script src="../js/theme.js"></script>
     <script src="../js/net/Protocol.js"></script>
     <script src="../js/net/NetworkClient.js"></script>
     <script src="mobile.js"></script>

@@ -1,0 +1,306 @@
+body.new-year-theme {
+    --winter-night: #09162e;
+    --winter-surface: #14284c;
+    --winter-raised: #1c4272;
+    --winter-ice: #edf7ff;
+    --winter-rim: #8fd7fd;
+    --winter-panel: linear-gradient(155deg, #183663, var(--winter-night));
+    --winter-action: #215ba7;
+    --winter-action-hover: #24528a;
+
+    --bg-city: radial-gradient(ellipse at 78% 4%, #315482 0%, #142954 39%, #080f27 80%);
+    --menu-bg: var(--winter-panel);
+    --menu-border: var(--winter-rim);
+    --header-bg: var(--winter-raised);
+    --header-border: var(--winter-rim);
+    --theme-name-bg: var(--winter-ice);
+    --theme-name-color: var(--winter-night);
+    --board-border: rgba(143, 215, 253, 0.46);
+    --team-card-bg: var(--winter-ice);
+    --team-card-border: #61a3d4;
+    --modal-bg: rgba(5, 14, 34, 0.91);
+    --modal-card-bg: var(--winter-surface);
+    --modal-card-border: var(--winter-rim);
+    --stats-table-bg: var(--winter-night);
+    --stats-th-bg: var(--winter-raised);
+    --purple-dark: var(--winter-night);
+    --purple-medium: var(--winter-raised);
+    --lavender-light: var(--winter-ice);
+
+    --bg-primary: var(--winter-night);
+    --bg-secondary: var(--winter-surface);
+    --bg-card: rgba(17, 34, 65, 0.94);
+    --border-color: rgba(143, 215, 253, 0.28);
+    --border-highlight: var(--winter-rim);
+    --text-secondary: #bad3ec;
+    --text-muted: #a2bdd9;
+    --buzzer-locked-start: var(--winter-raised);
+    --buzzer-locked-end: var(--winter-night);
+}
+
+.new-year-theme :is(.prepare-choice-card, .catalog-filters-box, .pack-catalog-card,
+    .pack-preview-modal-card, .final-screen, .mobile-app) {
+    background: var(--winter-panel);
+}
+
+.new-year-theme .btn-primary {
+    background: var(--winter-action);
+}
+
+.new-year-theme .mobile-app .btn-primary:hover:not(:disabled) {
+    background: var(--winter-action-hover);
+}
+
+.new-year-theme #stars-container {
+    display: none;
+}
+
+.winter-sleigh {
+    display: none;
+    position: absolute;
+    top: calc(var(--city-moon-top) + var(--city-moon-size) * 0.32);
+    left: calc(100% - var(--city-moon-right) + 8px);
+    width: clamp(74px, 15vw - 37px, 174px);
+    aspect-ratio: 3;
+    --sleigh-flight-x: 18px;
+    --sleigh-flight-y: 9px;
+    background: url('../assets/winter-sleigh.png') center / contain no-repeat;
+    scale: -1 1;
+    rotate: 8deg;
+    filter: drop-shadow(0 1px 0 #a8d8ff) drop-shadow(0 0 4px rgba(119, 187, 255, 0.65));
+}
+
+.new-year-theme .winter-sleigh {
+    display: block;
+    animation: winter-sleigh-flight 8s linear -2s infinite;
+}
+
+@keyframes winter-sleigh-flight {
+    from { translate: var(--sleigh-flight-x) var(--sleigh-flight-y); opacity: 0; }
+    10%, 86% { opacity: 1; }
+    to { translate: 0 0; opacity: 0; }
+}
+
+.winter-trees {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --tree-height: clamp(135px, 31vh, 300px);
+}
+
+.new-year-theme .winter-trees {
+    display: block;
+}
+
+.winter-trees span {
+    position: absolute;
+    bottom: 0;
+    left: var(--tree-x);
+    width: calc(var(--tree-height) * var(--tree-scale) * 0.45);
+    height: calc(var(--tree-height) * var(--tree-scale));
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #0b422e, #10553a 48%, #23764c 52%, #185c3d);
+    clip-path: polygon(50% 0%, 67% 26%, 59% 24%, 81% 48%, 68% 46%, 91% 70%, 76% 67%,
+        100% 91%, 56% 87%, 56% 100%, 44% 100%, 44% 87%, 0% 91%, 24% 67%,
+        9% 70%, 32% 46%, 19% 48%, 41% 24%, 33% 26%);
+}
+
+.winter-trees span::before,
+.winter-trees span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+}
+
+.winter-trees span::before {
+    --fir-chain: radial-gradient(ellipse 52% 77% at 50% 0%, transparent 86%, #ffeead 90%, #e9ac53 96%, transparent 100%);
+    background:
+        var(--fir-chain) 50% 25% / 40% 12% no-repeat,
+        var(--fir-chain) 50% 48% / 62% 13% no-repeat,
+        var(--fir-chain) 50% 70% / 79% 14% no-repeat;
+    filter: drop-shadow(0 0 2px rgba(255, 209, 98, 0.58));
+}
+
+.winter-trees span::after {
+    --fir-light: radial-gradient(circle, #fffbd4 14%, #ffd279 35%, rgba(255, 213, 114, 0.62) 55%, transparent 72%);
+    --fir-red-bauble: radial-gradient(circle at 38% 34%, #ffdeda 0%, #ff8794 22%, #e14667 50%, transparent 64%);
+    --fir-gold-bauble: radial-gradient(circle at 38% 34%, #fff0a9 0%, #ffcd64 22%, #e28935 50%, transparent 64%);
+    --fir-blue-bauble: radial-gradient(circle at 38% 34%, #e3faff 0%, #85dafa 22%, #418aca 50%, transparent 64%);
+    background:
+        var(--fir-light) 37% 28% / 8px 8px no-repeat,
+        var(--fir-light) 52% 31% / 8px 8px no-repeat,
+        var(--fir-light) 65% 27% / 8px 8px no-repeat,
+        var(--fir-light) 25% 48% / 8px 8px no-repeat,
+        var(--fir-light) 42% 53% / 8px 8px no-repeat,
+        var(--fir-light) 58% 53% / 8px 8px no-repeat,
+        var(--fir-light) 73% 48% / 8px 8px no-repeat,
+        var(--fir-light) 17% 68% / 8px 8px no-repeat,
+        var(--fir-light) 35% 73% / 8px 8px no-repeat,
+        var(--fir-light) 55% 74% / 8px 8px no-repeat,
+        var(--fir-light) 73% 69% / 8px 8px no-repeat,
+        var(--fir-red-bauble) 53% 19% / 13px 13px no-repeat,
+        var(--fir-blue-bauble) 38% 37% / 14px 14px no-repeat,
+        var(--fir-gold-bauble) 62% 40% / 12px 12px no-repeat,
+        var(--fir-red-bauble) 34% 58% / 14px 14px no-repeat,
+        var(--fir-blue-bauble) 68% 60% / 13px 13px no-repeat,
+        var(--fir-gold-bauble) 27% 80% / 13px 13px no-repeat,
+        var(--fir-red-bauble) 69% 82% / 14px 14px no-repeat;
+}
+
+.winter-snow {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: inline-size;
+}
+
+.new-year-theme .winter-snow {
+    display: block;
+}
+
+.winter-snow::before,
+.winter-snow::after {
+    content: '\2744\FE0E';
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: transparent;
+    font: clamp(15px, 2.4cqw, 31px)/1 'Segoe UI Symbol', sans-serif;
+    --winter-flake: rgba(224, 243, 255, 0.84);
+    --winter-flake-faint: rgba(179, 221, 255, 0.49);
+    text-shadow:
+        4cqw 8vh var(--winter-flake), 13cqw 4vh var(--winter-flake-faint), 26cqw 10vh var(--winter-flake),
+        44cqw 6vh var(--winter-flake), 55cqw 14vh var(--winter-flake-faint), 65cqw 3vh var(--winter-flake-faint),
+        74cqw 17vh var(--winter-flake), 88cqw 6vh var(--winter-flake), 95cqw 12vh var(--winter-flake-faint),
+        8cqw 22vh var(--winter-flake), 17cqw 31vh var(--winter-flake-faint), 30cqw 29vh var(--winter-flake),
+        38cqw 19vh var(--winter-flake-faint), 63cqw 34vh var(--winter-flake-faint), 81cqw 25vh var(--winter-flake),
+        91cqw 23vh var(--winter-flake), 95cqw 39vh var(--winter-flake-faint), 3cqw 38vh var(--winter-flake-faint),
+        11cqw 46vh var(--winter-flake), 22cqw 49vh var(--winter-flake-faint), 45cqw 43vh var(--winter-flake),
+        68cqw 47vh var(--winter-flake-faint), 82cqw 44vh var(--winter-flake), 93cqw 53vh var(--winter-flake),
+        5cqw 56vh var(--winter-flake), 14cqw 65vh var(--winter-flake-faint), 26cqw 60vh var(--winter-flake),
+        48cqw 62vh var(--winter-flake), 58cqw 69vh var(--winter-flake-faint), 76cqw 61vh var(--winter-flake),
+        88cqw 65vh var(--winter-flake-faint), 95cqw 69vh var(--winter-flake), 3cqw 76vh var(--winter-flake-faint),
+        14cqw 81vh var(--winter-flake), 30cqw 91vh var(--winter-flake-faint), 42cqw 79vh var(--winter-flake),
+        65cqw 88vh var(--winter-flake), 80cqw 81vh var(--winter-flake-faint), 90cqw 85vh var(--winter-flake),
+        8cqw 94vh var(--winter-flake), 51cqw 96vh var(--winter-flake-faint), 95cqw 94vh var(--winter-flake);
+    animation: winter-snowfall 34s linear -17s infinite;
+}
+
+.winter-snow::after {
+    animation-delay: 0s;
+}
+
+@keyframes winter-snowfall {
+    from { transform: translate3d(-4px, -105vh, 0); }
+    25% { transform: translate3d(7px, -52.5vh, 0); }
+    75% { transform: translate3d(-9px, 52.5vh, 0); }
+    to { transform: translate3d(4px, 105vh, 0); }
+}
+
+.new-year-theme :is(.start-menu-container, .jeopardy-table) {
+    position: relative;
+}
+
+.new-year-theme :is(.start-menu-container, .jeopardy-table, .modal-card, .final-screen, .mobile-app) {
+    --garland-spacing: 153px;
+    --garland-depth: 28px;
+    --garland-side-depth: 23px;
+}
+
+.new-year-theme .jeopardy-table {
+    --garland-depth: 22px;
+    --garland-side-depth: 15px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+}
+
+.new-year-theme .mobile-app {
+    --garland-spacing: 115px;
+    --garland-depth: 16px;
+    --garland-side-depth: 13px;
+}
+
+.new-year-theme :is(.start-menu-container, .jeopardy-table, .modal-card, .final-screen, .mobile-app)::before,
+.new-year-theme :is(.start-menu-container, .jeopardy-table, .modal-card, .final-screen, .mobile-app)::after {
+    --garland-x: left top / var(--garland-spacing) var(--garland-depth) repeat-x;
+    --garland-y: left top / var(--garland-side-depth) var(--garland-spacing) repeat-y;
+    --wire: rgba(141, 208, 255, 0.62);
+    --socket: #82a8c2;
+    --lamp-blue: #70d4ff;
+    --lamp-gold: #ffd481;
+    --lamp-violet: #bd9aff;
+
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 2.2% 12% at 16% 30%, var(--socket) 72%, transparent 100%) var(--garland-x),
+        radial-gradient(ellipse 2.2% 12% at 50% 44%, var(--socket) 72%, transparent 100%) var(--garland-x),
+        radial-gradient(ellipse 2.2% 12% at 84% 30%, var(--socket) 72%, transparent 100%) var(--garland-x),
+        radial-gradient(ellipse 5.2% 40% at 16% 59%, #fff 9%, var(--lamp-blue) 40% 62%, transparent 100%) var(--garland-x),
+        radial-gradient(ellipse 5.2% 40% at 50% 73%, #fff 9%, var(--lamp-gold) 40% 62%, transparent 100%) var(--garland-x),
+        radial-gradient(ellipse 5.2% 40% at 84% 59%, #fff 9%, var(--lamp-violet) 40% 62%, transparent 100%) var(--garland-x),
+        radial-gradient(ellipse 52% 49% at 50% -5%, transparent 88%, var(--wire) 92% 98%, transparent 100%) var(--garland-x),
+        radial-gradient(ellipse 12% 2.2% at 30% 16%, var(--socket) 72%, transparent 100%) var(--garland-y),
+        radial-gradient(ellipse 12% 2.2% at 44% 50%, var(--socket) 72%, transparent 100%) var(--garland-y),
+        radial-gradient(ellipse 12% 2.2% at 30% 84%, var(--socket) 72%, transparent 100%) var(--garland-y),
+        radial-gradient(ellipse 40% 5.2% at 59% 16%, #fff 9%, var(--lamp-violet) 40% 62%, transparent 100%) var(--garland-y),
+        radial-gradient(ellipse 40% 5.2% at 73% 50%, #fff 9%, var(--lamp-blue) 40% 62%, transparent 100%) var(--garland-y),
+        radial-gradient(ellipse 40% 5.2% at 59% 84%, #fff 9%, var(--lamp-gold) 40% 62%, transparent 100%) var(--garland-y),
+        radial-gradient(ellipse 49% 52% at -5% 50%, transparent 88%, var(--wire) 92% 98%, transparent 100%) var(--garland-y);
+}
+
+.new-year-theme :is(.start-menu-container, .jeopardy-table, .modal-card, .final-screen, .mobile-app)::after {
+    transform: rotate(180deg);
+}
+
+.new-year-theme .mobile-app::before,
+.new-year-theme .mobile-app::after {
+    z-index: 30;
+}
+
+@media (max-width: 1320px) {
+    .new-year-theme .start-menu-container[data-screen="sub-menu-main"] {
+        margin-top: 65px;
+    }
+}
+
+@media (max-width: 600px) {
+    .new-year-theme .city-bg {
+        --city-moon-size: 98px;
+    }
+
+    .new-year-theme .winter-sleigh {
+        top: calc(var(--city-moon-top) + var(--city-moon-size) + 13px);
+        right: calc(var(--city-moon-right) - 34px);
+        left: auto;
+        width: 144px;
+        --sleigh-flight-x: 24px;
+    }
+
+    .new-year-theme :is(.start-menu-container, .jeopardy-table, .modal-card, .final-screen) {
+        --garland-spacing: 115px;
+        --garland-depth: 17px;
+        --garland-side-depth: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .new-year-theme .moon-container,
+    .new-year-theme .winter-sleigh,
+    .winter-snow::before {
+        animation: none;
+    }
+
+    .winter-snow::after {
+        content: none;
+        animation: none;
+    }
+}

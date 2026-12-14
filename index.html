@@ -12,11 +12,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
     <link href="css/catalog.css" rel="stylesheet">
+    <link href="css/new-year.css" rel="stylesheet">
     <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet">
 </head>
 <body>
 
-<button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" title="Переключить тему">☀️</button>
+<button type="button" class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему">
+    <span class="theme-icon" aria-hidden="true">🌙</span>
+</button>
 <button class="fullscreen-toggle-btn" id="fullscreen-toggle" onclick="toggleFullscreen()"
         title="Полноэкранный режим (F11)">⛶
 </button>
@@ -25,9 +28,22 @@
 <div class="city-bg">
     <div class="sun-container"></div>
     <div class="moon-container"></div>
+    <div class="winter-sleigh" aria-hidden="true"></div>
     <div id="stars-container"></div>
     <div class="skyline-layer skyline-far"></div>
+    <div class="winter-trees" aria-hidden="true">
+        <span style="--tree-x: 4%; --tree-scale: .88"></span>
+        <span style="--tree-x: 8%; --tree-scale: 1.08"></span>
+        <span style="--tree-x: 19%; --tree-scale: .81"></span>
+        <span style="--tree-x: 34%; --tree-scale: 1"></span>
+        <span style="--tree-x: 49%; --tree-scale: .85"></span>
+        <span style="--tree-x: 64%; --tree-scale: 1.08"></span>
+        <span style="--tree-x: 81%; --tree-scale: .9"></span>
+        <span style="--tree-x: 92%; --tree-scale: 1.1"></span>
+        <span style="--tree-x: 97%; --tree-scale: .84"></span>
+    </div>
     <div class="skyline-layer skyline-front"></div>
+    <div class="winter-snow" aria-hidden="true"></div>
 </div>
 
 <div class="container">
@@ -1745,6 +1761,7 @@
 <!-- KaTeX Math Renderer with offline fallback -->
 <!-- Core Quiz Engine Modules -->
 <script src="js/storage.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/core/PackParser.js"></script>
 <script src="js/core/ScoreManager.js"></script>
 <script src="js/core/GameStateMachine.js"></script>
