@@ -304,3 +304,22 @@ body.new-year-theme {
         animation: none;
     }
 }
+
+/* Полное отключение новогодней гирлянды */
+.new-year-theme :is(
+    .start-menu-container,
+    .jeopardy-table,
+    .modal-card,
+    .final-screen,
+    .mobile-app
+)::before,
+.new-year-theme :is(
+    .start-menu-container,
+    .jeopardy-table,
+    .modal-card,
+    .final-screen,
+    .mobile-app
+)::after {
+    content: none !important;
+    display: none !important;
+}
